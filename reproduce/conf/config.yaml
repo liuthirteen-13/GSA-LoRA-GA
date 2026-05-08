@@ -1,0 +1,21 @@
+defaults:
+  - _self_
+  - model: t5base
+dry_run: False
+wandb:
+  project: "glue_new"
+  name: null
+gsa:
+  method: none
+  min_rank: 1
+  max_rank: 16
+  threshold: 0.9
+  alpha_strategy: constant
+  cost_aware: true
+  svd_niter: 4
+  svd_device: null
+hydra:
+  sweeper:
+    params:
+      ++dataset_name: mnli
+      ++seed: 0
